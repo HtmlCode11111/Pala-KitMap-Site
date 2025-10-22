@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<title>Pala KitMap - Statut</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		body {
+			background: #181818;
+			margin: 0;
+			font-family: 'Segoe UI', Arial, sans-serif;
+			color: #fff;
+		}
+		.main-bg {
+			background: linear-gradient(120deg, #181818 60%, #ff8000 100%);
+			min-height: 100vh;
+			padding: 0;
+		}
+		.header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 24px 48px 0 48px;
+		}
+		.logo {
+			height: 90px;
+		}
+		.login-btn {
+			background: #ff8000;
+			color: #fff;
+			border: none;
+			border-radius: 12px;
+			padding: 12px 32px;
+			font-weight: 600;
+			font-size: 1.1em;
+			cursor: pointer;
+			box-shadow: 0 2px 8px #d6270466;
+			transition: background 0.2s;
+		}
+		.login-btn:hover {
+			background: #d62704;
+		}
+		.content {
+			display: flex;
+			gap: 40px;
+			max-width: 1200px;
+			margin: 40px auto 0 auto;
+		}
+		.card {
+			background: #222;
+			border-radius: 24px;
+			box-shadow: 0 0 24px #ff8000aa;
+			padding: 38px 38px 32px 38px;
+			flex: 2;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			min-width: 340px;
+			max-width: 520px;
+		}
+		.card-title {
+			font-size: 1.5em;
+			font-weight: bold;
+			margin-bottom: 18px;
+			color: #ff8000;
+		}
+		.card-desc {
+			font-size: 1.15em;
+			margin-bottom: 22px;
+		}
+		.status-row {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			margin-bottom: 18px;
+		}
+		.status-dot {
+			width: 16px;
+			height: 16px;
+			border-radius: 50%;
+			background: #2ecc40;
+			box-shadow: 0 0 8px #2ecc40aa;
+		}
+		.status-offline {
+			background: #d62704;
+			box-shadow: 0 0 8px #d62704aa;
+		}
+		.server-btn {
+			background: #ff8000;
+			color: #fff;
+			border: none;
+			border-radius: 10px;
+			padding: 10px 28px;
+			font-weight: 600;
+			font-size: 1.1em;
+			cursor: pointer;
+			margin-top: 10px;
+			box-shadow: 0 2px 8px #d6270466;
+			transition: background 0.2s;
+		}
+		.server-btn:hover {
+			background: #d62704;
+		}
+		.side {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+			justify-content: flex-start;
+		}
+		.community-card {
+			background: #ff8000;
+			border-radius: 18px;
+			color: #fff;
+			padding: 28px 24px;
+			box-shadow: 0 0 18px #d62704aa;
+			margin-top: 18px;
+		}
+		.community-title {
+			font-size: 1.2em;
+			font-weight: bold;
+			margin-bottom: 10px;
+		}
+		.discord-btn {
+			background: #fff;
+			color: #ff8000;
+			border: none;
+			border-radius: 8px;
+			padding: 8px 22px;
+			font-weight: 600;
+			font-size: 1em;
+			cursor: pointer;
+			margin-top: 10px;
+			box-shadow: 0 2px 8px #d6270466;
+			transition: background 0.2s;
+		}
+		.discord-btn:hover {
+			background: #ffd700;
+			color: #d62704;
+		}
+		@media (max-width: 900px) {
+			.content {
+				flex-direction: column;
+				gap: 24px;
+				align-items: center;
+			}
+			.card, .side {
+				max-width: 98vw;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="main-bg" style="display:flex;">
+		<aside class="sidebar">
+			<div class="sidebar-logo">
+				<img src="PalaLogoNoFond.png" alt="Pala KitMap Logo" style="height:60px;margin:24px auto 32px auto;display:block;">
+			</div>
+			<nav class="sidebar-nav">
+				<a href="#" class="sidebar-link active" data-label="Accueil"><span class="sidebar-icon">🏠</span></a>
+				<a href="#" class="sidebar-link" data-label="Boutique"><span class="sidebar-icon">🛒</span></a>
+				<a href="https://minecraftpocket-servers.com/server/132014/vote/" target="_blank" class="sidebar-link" data-label="Vote"><span class="sidebar-icon">📄</span></a>
+				<a href="https://discord.gg/palabedrock" target="_blank" class="sidebar-link" data-label="Discord"><img src="https://img.icons8.com/fluency/28/discord-logo.png" alt="Discord" style="vertical-align:middle;"></a>
+			</nav>
+		</aside>
+		<div style="flex:1;">
+			<div class="header">
+				<!-- Logo déjà dans la sidebar -->
+			</div>
+			<div class="content">
+				<div class="card" id="status-card">
+					<div class="card-title">Pala KitMap</div>
+					<div class="card-desc">Serveur Minecraft Bedrock, factions, combats et fun garantis !</div>
+					<div class="status-row">
+						<div class="status-dot" id="status-dot"></div>
+						<span id="player-count">...</span> joueur(s) connecté(s)
+					</div>
+					<button class="server-btn" onclick="window.open('minecraft://palakitmap.eu:19132','_blank')">palakitmap.eu:19132</button>
+				</div>
+				<div class="side">
+					<div class="community-card">
+						<div class="community-title">Notre communauté</div>
+						<div style="margin-bottom:10px;font-size:1em;">Rejoins-nous sur Discord</div>
+						<button class="discord-btn" onclick="window.open('https://discord.gg/palabedrock','_blank')">Rejoindre</button>
+					</div>
+				</div>
+			</div>
+			<div style="width:100%;text-align:center;margin:40px 0 0 0;font-size:1.25em;color:#ff8000;font-weight:600;">Retrouvez un pvp unique !</div>
+		</div>
+	</div>
+	<style>
+		.sidebar {
+			width: 90px;
+			min-width: 90px;
+			background: linear-gradient(180deg, #181818 0%, #ff8000 100%);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding-top: 0;
+			box-shadow: 0 0 16px #d6270466;
+		}
+		.sidebar-logo {
+			width: 100%;
+			text-align: center;
+		}
+		.sidebar-nav {
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+			margin-top: 40px;
+			width: 100%;
+		}
+		.sidebar-link {
+			color: #fff;
+			text-decoration: none;
+			font-weight: 500;
+			font-size: 1.08em;
+			padding: 12px 0;
+			text-align: center;
+			border-radius: 10px;
+			transition: background 0.18s, color 0.18s, font-weight 0.18s;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative;
+			width: 100%;
+		}
+		.sidebar-link .sidebar-icon {
+			margin-right: 0;
+			font-size: 1.5em;
+		}
+		.sidebar-link:hover, .sidebar-link.active {
+			background: #ff8000;
+			color: #181818;
+			font-weight: 700;
+		}
+		.sidebar-link::after {
+			content: attr(data-label);
+			position: absolute;
+			left: 100%;
+			top: 50%;
+			transform: translateY(-50%);
+			background: #222;
+			color: #fff;
+			font-size: 1.08em;
+			font-weight: 600;
+			padding: 8px 18px;
+			border-radius: 8px;
+			box-shadow: 0 2px 8px #ff8000aa;
+			white-space: nowrap;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.18s, left 0.18s;
+			margin-left: 12px;
+		}
+		.sidebar-link:hover::after, .sidebar-link.active::after {
+			opacity: 1;
+			left: 110%;
+		}
+		/* Footer style unique, pas en double */
+		footer {
+			background:#222;
+			color:#fff;
+			padding:38px 0 18px 0;
+			margin-top:40px;
+		}
+		footer > div {
+			max-width:1100px;
+			margin:0 auto;
+			display:grid;
+			grid-template-columns:repeat(4,1fr);
+			gap:40px;
+			text-align:center;
+		}
+		footer a {
+			color:#fff;
+			text-decoration:none;
+		}
+		footer a:hover {
+			color:#ff8000;
+		}
+		.sidebar {
+			width: 80px;
+			min-width: 80px;
+			background: linear-gradient(180deg, #181818 0%, #ff8000 100%);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding-top: 0;
+			box-shadow: 0 0 16px #d6270466;
+		}
+		.sidebar-logo {
+			width: 100%;
+			text-align: center;
+		}
+		.sidebar-nav {
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+			margin-top: 40px;
+			width: 100%;
+		}
+		.sidebar-link {
+			color: #fff;
+			text-decoration: none;
+			font-weight: 500;
+			font-size: 1.08em;
+			padding: 12px 0;
+			text-align: center;
+			border-radius: 10px;
+			transition: background 0.18s, color 0.18s, font-weight 0.18s;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.sidebar-link .sidebar-icon {
+			margin-right: 8px;
+			font-size: 1.2em;
+		}
+		.sidebar-link:hover, .sidebar-link.active {
+			background: #ff8000;
+			color: #181818;
+			font-weight: 700;
+		}
+	</style>
+</div>
+		<div style="width:100%;text-align:center;margin:40px 0 0 0;font-size:1.25em;color:#ff8000;font-weight:600;">Retrouvez un pvp unique !</div>
+		<footer style="background:#222;color:#fff;padding:38px 0 18px 0;margin-top:40px;">
+			<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center;">
+				<div>
+					<div style="font-size:1.15em;font-weight:bold;margin-bottom:10px;">À propos</div>
+					<div style="color:#ccc;font-size:1em;">Pala KitMap est un serveur Minecraft Bedrock inspiré de Paladium. Retrouvez un pvp unique optimisé, des KB pour toute sorte de joueur !</div>
+				</div>
+				<div>
+					<div style="font-size:1.15em;font-weight:bold;margin-bottom:10px;">Liens Utiles</div>
+					<div style="color:#ccc;font-size:1em;line-height:1.7;">
+						<a href="#" style="color:#fff;text-decoration:none;">Règlement en jeu</a><br>
+						<a href="#" style="color:#fff;text-decoration:none;">Liste du staff</a>
+					</div>
+				</div>
+				<div>
+					<div style="font-size:1.15em;font-weight:bold;margin-bottom:10px;">Nous rejoindre</div>
+					<div style="color:#ccc;font-size:1em;line-height:1.7;">
+						IP : palakitmap.eu<br>
+						Port : 19132
+					</div>
+				</div>
+				<div>
+					<div style="font-size:1.15em;font-weight:bold;margin-bottom:10px;">Rester en contact</div>
+					<div style="color:#ccc;font-size:1em;margin-bottom:10px;">Contact & réseaux sociaux<br>N'hésitez pas à nous rejoindre</div>
+					<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;">
+						<a href="#" style="color:#fff;"><img src="https://img.icons8.com/fluency/32/facebook-new.png" alt="Facebook"></a>
+						<a href="#" style="color:#fff;"><img src="https://img.icons8.com/fluency/32/instagram-new.png" alt="Instagram"></a>
+						<a href="#" style="color:#fff;"><img src="https://img.icons8.com/fluency/32/twitter.png" alt="Twitter"></a>
+						<a href="https://discord.gg/palabedrock" target="_blank" style="color:#fff;"><img src="https://img.icons8.com/fluency/32/discord-logo.png" alt="Discord"></a>
+						<a href="#" style="color:#fff;"><img src="https://img.icons8.com/fluency/32/youtube-play.png" alt="YouTube"></a>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<script>
+		// Récupère le nombre de joueurs en direct
+		function updateStatus() {
+				fetch('https://api.mcsrvstat.us/2/palakitmap.eu:19132')
+						.then(r => r.json())
+						.then(data => {
+								const dot = document.getElementById('status-dot');
+								const count = document.getElementById('player-count');
+								if (data && data.online) {
+										dot.classList.remove('status-offline');
+										count.textContent = data.players && data.players.online !== undefined ? data.players.online : '0';
+								} else {
+										dot.classList.add('status-offline');
+										count.textContent = '0';
+								}
+						})
+						.catch(() => {
+								document.getElementById('status-dot').classList.add('status-offline');
+								document.getElementById('player-count').textContent = '0';
+						});
+		}
+		updateStatus();
+		setInterval(updateStatus, 15000);
+		</script>
+</body>
+</html>
